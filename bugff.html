@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUG FF GG GAMING 🥶👻 - Vault & Admin Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Orbitron & Rajdhani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            rajdhani: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            neonBlue: '#00f0ff',
+            deepBlue: '#030712',
+            cardBlue: '#0d182e',
+            borderBlue: '#1e3a8a',
+          },
+          boxShadow: {
+            glow: '0 0 20px rgba(0, 240, 255, 0.4), 0 0 40px rgba(0, 240, 255, 0.2)',
+            glowStrong: '0 0 30px rgba(0, 240, 255, 0.8), 0 0 60px rgba(0, 240, 255, 0.4)',
+            glowRed: '0 0 15px rgba(239, 68, 68, 0.5)',
+            glowGreen: '0 0 15px rgba(34, 197, 94, 0.5)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #030712;
+      color: #f3f4f6;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(13, 24, 46, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.8);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00f0ff;
+      border-radius: 4px;
+    }
+
+    .text-glow {
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 25px rgba(0, 240, 255, 0.5);
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px #00f0ff); }
+      50% { opacity: 0.85; filter: drop-shadow(0 0 20px #00f0ff); }
+    }
+    .neon-pulse {
+      animation: neonPulse 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen relative flex flex-col justify-between selection:bg-neonBlue selection:text-black">
+
+  <div class="relative z-10 flex-grow flex flex-col">
+    <!-- TOP NAVBAR -->
+    <header class="sticky top-0 z-40 bg-deepBlue/95 backdrop-blur-md border-b border-neonBlue/40 shadow-xl shadow-neonBlue/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        
+        <!-- Brand Logo -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('bugs')">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neonBlue to-blue-700 flex items-center justify-center text-2xl text-black font-black shadow-glow neon-pulse">
+            🥶
+          </div>
+          <div>
+            <h1 class="font-orbitron font-extrabold text-xl sm:text-2xl text-white tracking-wider flex items-center gap-2">
+              BUG <span class="text-neonBlue text-glow">FF GG</span> GAMING <span class="text-xl">👻</span>
+            </h1>
+            <p class="text-xs text-cyan-300/70 font-semibold tracking-widest uppercase">Vault & Utility Hub</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-2 font-orbitron text-xs">
+          <button onclick="switchTab('bugs')" id="tab-btn-bugs" class="px-4 py-2 rounded-xl bg-neonBlue/20 border border-neonBlue text-neonBlue font-bold transition-all cursor-pointer shadow-glow">
+            <i class="fa-solid fa-fire mr-1"></i> DATABASE BUG
+          </button>
+          <button onclick="switchTab('unban')" id="tab-btn-unban" class="px-4 py-2 rounded-xl bg-cardBlue border border-blue-900 text-gray-300 hover:text-white hover:border-neonBlue transition-all cursor-pointer">
+            <i class="fa-solid fa-unlock mr-1 text-yellow-400"></i> UNLOCK BANNED
+          </button>
+          <button onclick="switchTab('admin')" id="tab-btn-admin" class="px-4 py-2 rounded-xl bg-cardBlue border border-blue-900 text-gray-300 hover:text-white hover:border-neonBlue transition-all cursor-pointer">
+            <i class="fa-solid fa-shield-halved mr-1 text-purple-400"></i> WEB ADMIN
+          </button>
+        </nav>
+
+        <!-- Action Button Mobile/Upload -->
+        <div class="flex items-center gap-2">
+          <button onclick="openUploadModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-neonBlue to-blue-600 text-black font-orbitron font-bold text-xs shadow-glow hover:shadow-glowStrong transition-all cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">UPLOAD BUG</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV TABS BAR -->
+    <div class="md:hidden bg-deepBlue border-b border-blue-900 px-4 py-2 flex justify-around font-orbitron text-xs">
+      <button onclick="switchTab('bugs')" id="m-tab-btn-bugs" class="text-neonBlue font-bold pb-1 border-b-2 border-neonBlue">BUG VAULT</button>
+      <button onclick="switchTab('unban')" id="m-tab-btn-unban" class="text-gray-400 pb-1">UNLOCK BANNED</button>
+      <button onclick="switchTab('admin')" id="m-tab-btn-admin" class="text-gray-400 pb-1">WEB ADMIN</button>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow space-y-8">
+
+      <!-- ================= TAB 1: DATABASE BUG ================= -->
+      <section id="section-bugs" class="space-y-6">
+        
+        <!-- HERO BANNER -->
+        <div class="rounded-2xl glass-card p-6 sm:p-10 relative overflow-hidden border border-neonBlue/50 shadow-glow">
+          <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-neonBlue/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonBlue/10 border border-neonBlue/40 text-neonBlue text-xs font-bold font-orbitron">
+              <span class="w-2.5 h-2.5 rounded-full bg-neonBlue animate-ping"></span>
+              KUMPULAN VIDEO BUG ASLI: MR TAUSEEF (ID) & BUG DO FF (BRAZIL)
+            </div>
+            <h2 class="font-orbitron text-2xl sm:text-4xl font-black text-white leading-tight">
+              PANGKALAN DATA <span class="text-neonBlue text-glow">BUG FREE FIRE GLOBAL</span> 🥶👻
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              Video resmi Mr Tauseef dan Bug Do Free Fire Brazil lengkap dengan link embed asli. Gunakan tombol uji coba untuk mengetes status bug!
+            </p>
+          </div>
+        </div>
+
+        <!-- REGION SELECTOR & SEARCH -->
+        <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+          <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none" id="regionFilters">
+            <button onclick="filterByRegion('ALL')" id="btn-ALL" class="region-btn px-4 py-2 rounded-xl text-sm font-orbitron font-bold whitespace-nowrap border transition-all duration-300 bg-neonBlue text-black border-neonBlue shadow-glow cursor-pointer">
+              🌐 SEMUA REGION
+            </button>
+            <button onclick="filterByRegion('ID')" id="btn-ID" class="region-btn px-4 py-2 rounded-xl text-sm font-orbitron font-bold whitespace-nowrap border border-blue-900 bg-cardBlue/80 text-gray-300 hover:text-white hover:border-neonBlue transition-all cursor-pointer">
+              🇮🇩 INDONESIA (MR TAUSEEF)
+            </button>
+            <button onclick="filterByRegion('BR')" id="btn-BR" class="region-btn px-4 py-2 rounded-xl text-sm font-orbitron font-bold whitespace-nowrap border border-blue-900 bg-cardBlue/80 text-gray-300 hover:text-white hover:border-neonBlue transition-all cursor-pointer">
+              🇧🇷 BRAZIL (BUG DO FF)
+            </button>
+            <button onclick="filterByRegion('ES')" id="btn-ES" class="region-btn px-4 py-2 rounded-xl text-sm font-orbitron font-bold whitespace-nowrap border border-blue-900 bg-cardBlue/80 text-gray-300 hover:text-white hover:border-neonBlue transition-all cursor-pointer">
+              🇪🇸 SPAIN / LATAM
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="relative flex-grow md:w-64">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400/60 text-sm"></i>
+              <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari bug atau judul..." class="w-full bg-cardBlue/90 border border-blue-800/80 rounded-xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neonBlue">
+            </div>
+            <select id="statusFilter" onchange="applyFilters()" class="bg-cardBlue/90 border border-blue-800/80 rounded-xl px-3 py-2.5 text-sm text-cyan-300 font-medium focus:outline-none focus:border-neonBlue cursor-pointer">
+              <option value="ALL">Semua Status</option>
+              <option value="WORKING">🔥 Masih Work</option>
+              <option value="PATCHED">❌ Sudah Patched</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- BUG FEED GRID -->
+        <div id="bugFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="emptyState" class="hidden py-16 text-center glass-card rounded-2xl border border-dashed border-blue-800">
+          <div class="text-5xl mb-4">👻</div>
+          <h3 class="font-orbitron font-bold text-xl text-white mb-2">Tidak Ada Bug Ditemukan</h3>
+          <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Coba kata kunci pencarian lain atau reset filter region kamu.</p>
+          <button onclick="resetFilters()" class="px-5 py-2.5 bg-neonBlue/20 border border-neonBlue text-neonBlue hover:bg-neonBlue hover:text-black font-orbitron font-bold text-xs rounded-xl transition-all cursor-pointer">
+            RESET FILTER
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ================= TAB 2: UNLOCK BANNED ================= -->
+      <section id="section-unban" class="hidden space-y-6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 border border-yellow-500/40 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="p-4 bg-yellow-500/20 rounded-2xl border border-yellow-400 text-yellow-400 shadow-lg">
+              <i class="fa-solid fa-unlock text-2xl"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold text-white font-orbitron">Unlock Banned Account Utility</h2>
+              <p class="text-xs text-gray-300">Masukkan UID, tempel JWT Code di bawahnya, pilih jenis sanksi, lalu kirim permohonan ke Web Admin.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Input Form -->
+          <div class="glass-card p-6 rounded-2xl space-y-4">
+            <h3 class="text-lg font-bold text-cyan-300 border-b border-cyan-500/30 pb-3 font-orbitron">
+              <i class="fa-solid fa-sliders mr-2"></i> Form Permohonan Unban Player
+            </h3>
+
+            <div class="space-y-3.5 text-sm">
+              <div>
+                <label class="block text-gray-300 font-mono text-xs mb-1.5">Player UID / Free Fire ID:</label>
+                <input type="text" id="unban-uid" placeholder="Contoh: 2849104821" class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white focus:outline-none focus:border-cyan-400 font-mono"/>
+              </div>
+
+              <!-- KOTAK TEMPEL JWT CODE DEKAT UID -->
+              <div>
+                <label class="block text-cyan-400 font-mono text-xs mb-1.5"><i class="fa-solid fa-key mr-1"></i> Tempel JWT Code:</label>
+                <textarea id="unban-jwt-input" rows="2" placeholder="Tempel JWT Code / Token autentikasi akun di sini..." class="w-full p-3 rounded-xl bg-black/70 border border-cyan-500/40 text-cyan-300 font-mono text-xs focus:outline-none focus:border-cyan-400"></textarea>
+              </div>
+
+              <!-- PILIHAN SANKSI: AKTIVITAS MENCURIGAKAN ATAU BUG EKSPLOITASI -->
+              <div>
+                <label class="block text-gray-300 font-mono text-xs mb-1.5">Jenis Sanksi Banned:</label>
+                <select id="unban-reason" class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white focus:outline-none focus:border-cyan-400 font-mono cursor-pointer">
+                  <option value="Aktivitas Mencurigakan">Aktivitas Mencurigakan</option>
+                  <option value="Bug Eksploitasi">Bug Eksploitasi</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-gray-300 font-mono text-xs mb-1.5">Server Region:</label>
+                <select id="unban-region" class="w-full px-4 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white focus:outline-none focus:border-cyan-400 font-mono cursor-pointer">
+                  <option value="🇮🇩 ID (Indonesia)">🇮🇩 ID (Indonesia)</option>
+                  <option value="🇧🇷 BR (Brazil)">🇧🇷 BR (Brazil)</option>
+                  <option value="🇪🇸 ES (Spain / LATAM)">🇪🇸 ES (Spain / LATAM)</option>
+                </select>
+              </div>
+
+              <button onclick="submitUnbanRequestToAdmin()" class="w-full py-3.5 rounded-xl bg-cyan-500 text-black font-bold font-orbitron hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/40 cursor-pointer">
+                <i class="fa-solid fa-paper-plane mr-2"></i> KIRIM PERMOHONAN KE WEB ADMIN
+              </button>
+            </div>
+          </div>
+
+          <!-- Terminal Log -->
+          <div class="space-y-4">
+            <div class="terminal-box p-4 rounded-2xl text-xs space-y-2 h-52 overflow-y-auto bg-black border border-cyan-500/40 font-mono" id="terminal-console">
+              <div class="text-green-400">[SYSTEM] Terminal Engine v2.4 Online.</div>
+              <div class="text-gray-500">Masukkan UID, JWT Code, pilih sanksi, lalu kirim ke Web Admin.</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-cyan-300 font-bold">Hasil Log Request:</span>
+                <button onclick="copyUnbanConfig()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-xs hover:bg-cyan-500/40 transition cursor-pointer">
+                  <i class="fa-solid fa-copy mr-1"></i> Salin Token
+                </button>
+              </div>
+              <textarea id="unban-code-output" readonly class="w-full h-24 p-3 bg-black/80 rounded-xl border border-cyan-500/30 text-green-400 font-mono text-xs focus:outline-none" placeholder="# Token request unban akan muncul di sini..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: WEB ADMIN PANEL ================= -->
+      <section id="section-admin" class="hidden space-y-6">
+        
+        <!-- Lock Screen dengan Password Key: siapalu1324 (Default 1234 buat bocil) -->
+        <div id="admin-lock-screen" class="glass-card p-8 rounded-2xl max-w-md mx-auto text-center space-y-5 neon-border">
+          <div class="w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-400 mx-auto flex items-center justify-center text-purple-300 text-2xl shadow-lg">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h2 class="text-xl font-bold text-white font-orbitron">Otentikasi Pengelola Web</h2>
+          <p class="text-xs text-gray-400">Masukkan Password Admin (<code class="text-yellow-400 font-mono">siapalu1324</code>). <i>Catatan: Jika mencoba password default bocil (1234), aktivitas akan dilaporkan ke admin!</i></p>
+          
+          <input type="password" id="admin-pin-input" placeholder="Masukkan Password Admin" class="w-full text-center px-4 py-3 rounded-xl bg-black/70 border border-purple-500/40 text-white font-mono focus:outline-none focus:border-purple-400"/>
+          
+          <button onclick="verifyAdminPin()" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition cursor-pointer shadow-lg shadow-purple-600/30 font-orbitron">
+            BUKA DASBOR ADMIN
+          </button>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="admin-dashboard-content" class="hidden space-y-6">
+          <div class="flex items-center justify-between glass-card p-5 rounded-2xl border border-purple-500/40">
+            <div>
+              <h2 class="text-xl font-bold text-white font-orbitron"><i class="fa-solid fa-user-shield text-purple-400 mr-2"></i> Dasbor Admin BUG FF GG GAMING</h2>
+              <p class="text-xs text-gray-400">Status Akses: <span class="text-green-400 font-bold">Authorized (Password: siapalu1324)</span></p>
+            </div>
+            <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-600/20 border border-red-500 text-red-300 text-xs hover:bg-red-600/40 transition cursor-pointer">
+              <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
+            </button>
+          </div>
+
+          <!-- TABEL 1: LAPORAN PERCOBAAN LOGIN / BOCIL ISENG -->
+          <div class="glass-card p-6 rounded-2xl space-y-4 border border-rose-500/40">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-rose-400 flex items-center gap-2 font-orbitron">
+                <i class="fa-solid fa-triangle-exclamation"></i> Laporan Aktivitas & Percobaan Login Bocil (Default 1234)
+              </h3>
+              <button onclick="clearIntruderLogs()" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs hover:bg-rose-500/40 cursor-pointer">
+                Hapus Log
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs font-mono">
+                <thead class="bg-black/80 text-rose-300 uppercase border-b border-rose-500/30">
+                  <tr>
+                    <th class="p-3">Waktu Percobaan</th>
+                    <th class="p-3">Password / PIN Dimasukkan</th>
+                    <th class="p-3">Status Sistem</th>
+                    <th class="p-3">Tindakan Keamanan</th>
+                  </tr>
+                </thead>
+                <tbody id="intruderLogTable" class="divide-y divide-rose-500/20 text-gray-300">
+                  <!-- Log intruder diisi JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TABEL 2: PERSETUJUAN UNBAN PLAYER & RUN PYTHON SCRIPT SIMULATOR -->
+          <div class="glass-card p-6 rounded-2xl space-y-4 border border-yellow-500/30">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <h3 class="text-lg font-bold text-yellow-400 flex items-center gap-2 font-orbitron">
+                <i class="fa-solid fa-user-check"></i> Apakah Anda Mengizinkan Pemain Ini Untuk Unban?
+              </h3>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-gray-400 font-mono" id="pendingCountText">0 Menunggu</span>
+                <button onclick="runPythonUnbanEngine()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-orbitron font-bold text-xs shadow-lg transition cursor-pointer flex items-center gap-1.5">
+                  <i class="fa-brands fa-python"></i> Run Python Script
+                </button>
+              </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs font-mono">
+                <thead class="bg-black/80 text-cyan-300 uppercase border-b border-cyan-500/30">
+                  <tr>
+                    <th class="p-3">Player UID</th>
+                    <th class="p-3">JWT Token</th>
+                    <th class="p-3">Server Region</th>
+                    <th class="p-3">Alasan Sanksi</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3 text-center">Aksi Keputusan Admin</th>
+                  </tr>
+                </thead>
+                <tbody id="unbanApprovalTable" class="divide-y divide-cyan-500/20 text-gray-300">
+                  <!-- Permohonan dinamis dimasukkan lewat JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Upload Manual Form -->
+          <div class="glass-card p-6 rounded-2xl space-y-4 border border-cyan-500/30">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2 font-orbitron">
+              <i class="fa-solid fa-plus-circle text-cyan-400"></i> Tambah Video Bug Manual ke Arsip
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block text-gray-300 mb-1.5">Judul Bug:</label>
+                <input type="text" id="add-bug-title" placeholder="Cth: ABIS UPDATE FF HORROR JADI RUSAK!" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white font-mono focus:outline-none"/>
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1.5">URL Embed YouTube:</label>
+                <input type="text" id="add-bug-url" placeholder="Cth: https://www.youtube.com/embed/4bRCVHQTVU4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white font-mono focus:outline-none"/>
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1.5">Region Server:</label>
+                <select id="add-bug-region" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white font-mono focus:outline-none cursor-pointer">
+                  <option value="ID">🇮🇩 ID (Indonesia)</option>
+                  <option value="BR">🇧🇷 BR (Brazil)</option>
+                  <option value="ES">🇪🇸 ES (Spain / LATAM)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-300 mb-1.5">Nama Kreator:</label>
+                <input type="text" id="add-bug-author" placeholder="Cth: Mr Tauseef" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white font-mono focus:outline-none"/>
+              </div>
+            </div>
+            <div>
+              <label class="block text-gray-300 text-xs mb-1.5">Deskripsi & Langkah Eksploitasi:</label>
+              <textarea id="add-bug-desc" rows="3" placeholder="Tuliskan petunjuk langkah-langkah bug di sini..." class="w-full p-3.5 rounded-xl bg-black/70 border border-cyan-500/40 text-white text-xs font-mono focus:outline-none"></textarea>
+            </div>
+            <button onclick="addNewBugAdmin()" class="px-6 py-3 rounded-xl bg-cyan-500 text-black font-bold text-xs hover:bg-cyan-400 transition cursor-pointer shadow-lg shadow-cyan-500/30 font-orbitron">
+              <i class="fa-solid fa-upload mr-1"></i> Publikasikan ke Arsip Utama
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-deepBlue/95 border-t border-blue-900/60 py-8 mt-12 text-center text-xs text-gray-500">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-orbitron font-bold text-neonBlue text-sm">BUG FF GG GAMING</span>
+          <span class="text-gray-600">|</span>
+          <span>Free Fire Community Fan Web 🥶👻</span>
+        </div>
+        <p class="text-gray-400">© 2026 BUG FF GG GAMING. All rights reserved. Master Key: siapalu1324.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- UPLOAD MODAL -->
+  <div id="uploadModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden transition-opacity duration-300">
+    <div class="glass-card w-full max-w-2xl rounded-2xl border-2 border-neonBlue/70 p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-glowStrong relative">
+      <button onclick="closeUploadModal()" class="absolute top-5 right-5 text-gray-400 hover:text-neonBlue text-xl font-bold cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-neonBlue/20 border border-neonBlue flex items-center justify-center text-neonBlue text-xl"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <div>
+          <h3 class="font-orbitron font-extrabold text-xl text-white">UPLOAD BUG & VIDEO</h3>
+          <p class="text-xs text-cyan-300">Kirim video bug buatanmu atau kreator lain ke beranda!</p>
+        </div>
+      </div>
+
+      <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-orbitron font-bold text-cyan-300 uppercase mb-1">Judul Bug <span class="text-red-400">*</span></label>
+          <input type="text" id="inputTitle" required placeholder="Cth: Bug Baru Mr Tauseef" class="w-full bg-cardBlue border border-blue-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonBlue">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-orbitron font-bold text-cyan-300 uppercase mb-1">Region Server <span class="text-red-400">*</span></label>
+            <select id="inputRegion" required class="w-full bg-cardBlue border border-blue-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonBlue cursor-pointer">
+              <option value="ID">🇮🇩 ID (Indonesia)</option>
+              <option value="BR">🇧🇷 BR (Brazil)</option>
+              <option value="ES">🇪🇸 ES (Spain / LATAM)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-orbitron font-bold text-cyan-300 uppercase mb-1">Kreator / Uploader</label>
+            <input type="text" id="inputAuthor" placeholder="Cth: Mr Tauseef" class="w-full bg-cardBlue border border-blue-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonBlue">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-orbitron font-bold text-cyan-300 uppercase mb-1">Link URL YouTube (Embed) <span class="text-red-400">*</span></label>
+          <input type="text" id="inputVideoUrl" required placeholder="Cth: https://www.youtube.com/embed/..." class="w-full bg-cardBlue border border-blue-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonBlue">
+        </div>
+        <div>
+          <label class="block text-xs font-orbitron font-bold text-cyan-300 uppercase mb-1">Deskripsi Singkat</label>
+          <textarea id="inputDescription" rows="2" placeholder="Jelaskan bug..." class="w-full bg-cardBlue border border-blue-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neonBlue"></textarea>
+        </div>
+        <div class="pt-4 border-t border-blue-900/80 flex justify-end gap-3">
+          <button type="button" onclick="closeUploadModal()" class="px-5 py-2.5 rounded-xl border border-gray-700 text-gray-300 hover:bg-gray-800 font-orbitron text-xs font-bold cursor-pointer">BATAL</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-neonBlue to-blue-600 text-black font-orbitron font-extrabold text-xs shadow-glow hover:shadow-glowStrong transition-all cursor-pointer">PUBLISH 🚀</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEST BUG MODAL -->
+  <div id="testModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden transition-opacity duration-300">
+    <div class="glass-card w-full max-w-xl rounded-2xl border-2 border-neonBlue p-6 sm:p-8 relative shadow-glowStrong">
+      <button onclick="closeTestModal()" class="absolute top-5 right-5 text-gray-400 hover:text-neonBlue text-xl font-bold cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonBlue/10 border border-neonBlue/40 text-neonBlue text-xs font-orbitron font-bold mb-2">
+          <i class="fa-solid fa-gamepad"></i> MODE COBA BUG IN-GAME
+        </div>
+        <h3 id="testModalTitle" class="font-orbitron font-black text-xl text-white">Loading Title...</h3>
+        <p class="text-xs text-gray-400 mt-1">Ikuti langkah checklist berikut saat bermain Free Fire!</p>
+      </div>
+
+      <div class="mb-6 bg-cardBlue/80 border border-blue-900/80 rounded-xl p-4 space-y-3">
+        <h4 class="text-xs font-orbitron font-bold text-cyan-300 uppercase tracking-wider mb-2">Checklist Tutorial:</h4>
+        <div id="testStepsList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex justify-between text-xs font-bold mb-1">
+          <span class="text-cyan-300 font-orbitron">PROGRESS:</span>
+          <span id="testProgressPercent" class="text-neonBlue font-orbitron">0%</span>
+        </div>
+        <div class="w-full bg-blue-950 h-2.5 rounded-full overflow-hidden border border-blue-800">
+          <div id="testProgressBar" class="bg-gradient-to-r from-cyan-500 to-neonBlue h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <div class="bg-deepBlue/80 p-4 rounded-xl border border-blue-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-xs text-gray-300 text-center sm:text-left">Apakah bug ini berhasil work di game kamu?</div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="submitTestVote(true)" class="flex-1 sm:flex-initial px-4 py-2 bg-emerald-600/20 border border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-black font-orbitron font-bold text-xs rounded-xl transition-all shadow-glowGreen flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-circle-check"></i> WORK! 🔥
+          </button>
+          <button onclick="submitTestVote(false)" class="flex-1 sm:flex-initial px-4 py-2 bg-rose-600/20 border border-rose-500 text-rose-400 hover:bg-rose-500 hover:text-black font-orbitron font-bold text-xs rounded-xl transition-all shadow-glowRed flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-circle-xmark"></i> GAGAL ❌
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card bg-deepBlue/95 border-2 border-neonBlue text-white px-5 py-3 rounded-xl shadow-glow flex items-center gap-3">
+      <div id="toastIcon" class="text-neonBlue text-lg"><i class="fa-solid fa-circle-info"></i></div>
+      <div id="toastMessage" class="text-sm font-semibold">Notifikasi</div>
+    </div>
+  </div>
+
+  <!-- APP SCRIPT -->
+  <script>
+    const INDIVIDUAL_BUGS = [
+      {
+        id: 'id-tauseef-1',
+        title: 'ABIS UPDATE FF HORROR JADI RUSAK! ADA BUG DARAH KEBAL DI CS RANKED!',
+        author: 'Mr Tauseef',
+        region: 'ID',
+        regionName: 'ID (Indonesia)',
+        flag: '🇮🇩',
+        category: 'Battle Royale (Rank)',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/4bRCVHQTVU4',
+        description: 'Review bug terbaru usai update Halloween. Trik darah kebal di area Observatory menggunakan masker hantu dan posisi proning.',
+        steps: ['Pergi ke Observatory', 'Susun Gloo Wall di celah tembok', 'Gunakan masker hantu lalu tiarap', 'Darah karakter tidak akan berkurang'],
+        status: 'WORKING'
+      },
+      {
+        id: 'id-tauseef-2',
+        title: 'ADA LAUNCPAD RAHASIA KE ATAS BIMASAKTI! INILAH TRIK & BUG YANG DI SEMBUNYIKAN!',
+        author: 'Mr Tauseef',
+        region: 'ID',
+        regionName: 'ID (Indonesia)',
+        flag: '🇮🇩',
+        category: 'Battle Royale (Rank)',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/F6cyCuH42d4',
+        description: 'Eksploitasi launchpad rahasia untuk terbang melayang ke puncak tertinggi Bimasakti.',
+        steps: ['Cari launchpad terdekat', 'Arahkan sudut kursor presisi ke tiang Bimasakti', 'Tekan luncurkan sambil matikan koneksi 1 detik'],
+        status: 'WORKING'
+      },
+      {
+        id: 'id-tauseef-3',
+        title: 'ADA TUNG TUNG SAHUR DI FF! INILAH BUG ANEH YANG BANYAK ORANG GAK TAHU!',
+        author: 'Mr Tauseef',
+        region: 'ID',
+        regionName: 'ID (Indonesia)',
+        flag: '🇮🇩',
+        category: 'Training Ground',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/ZodYUiLOmr4',
+        description: 'Bug efek suara dan visual unik di pulau latihan.',
+        steps: ['Masuk Social Island', 'Pergi ke area lonceng', 'Gunakan emote khusus'],
+        status: 'WORKING'
+      },
+      {
+        id: 'id-tauseef-4',
+        title: 'COBAIN BUG FF TERLARANG SESAT VIRAL DI TIKTOK! PAKE 2 SKILL AKTIF PERMANEN!',
+        author: 'Mr Tauseef',
+        region: 'ID',
+        regionName: 'ID (Indonesia)',
+        flag: '🇮🇩',
+        category: 'Clash Squad',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/9H9ipfTLv6Q',
+        description: 'Penggunaan 2 skill aktif secara permanen di mode Ranked.',
+        steps: ['Siapkan preset karakter', 'Ganti loadout saat loading match', 'Aktifkan skill ganda'],
+        status: 'PATCHED'
+      },
+      {
+        id: 'br-bug-1',
+        title: 'BUG DO TATSUYA INFINITO + ALOK VIDA INFINITA NO FREE FIRE !',
+        author: 'Tavera Gamer',
+        region: 'BR',
+        regionName: 'BR (Brazil)',
+        flag: '🇧🇷',
+        category: 'Training Ground',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/lD0GA7FHqHQ',
+        description: 'Novo bug de habilidade infinita do Tatsuya e Alok recuperando 100% de vida no server Brazil.',
+        steps: ['Abra o menu Predefinição', 'Aplique o código do slot', 'Entre no treinamento e troque o loadout'],
+        status: 'WORKING'
+      },
+      {
+        id: 'br-bug-2',
+        title: 'NOVO BUG DE HABILIDADE INFINITA NO FREEFIRE',
+        author: 'Bauzera',
+        region: 'BR',
+        regionName: 'BR (Brazil)',
+        flag: '🇧🇷',
+        category: 'Battle Royale (Rank)',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/Zs2tFNLClZo',
+        description: 'Gliched infinita velocidade e habilidades duplas de personagens no mapa Bermuda.',
+        steps: ['Selecione o personagem Tatsuya', 'Sincronize o emote com o veículo'],
+        status: 'WORKING'
+      },
+      {
+        id: 'es-bug-1',
+        title: 'BUG DOBLE VECTOR SIN RECARGAR CS MODE LATAM',
+        author: 'El_Matador',
+        region: 'ES',
+        regionName: 'ES (Spain / LATAM)',
+        flag: '🇪🇸',
+        category: 'Clash Squad',
+        videoUrl: 'https://www.youtube-nocookie.com/embed/L_LUpnjgPso',
+        description: 'Glitch pengisian peluru otomatis akimbo Double Vector di server Spanyol.',
+        steps: ['Comprar la Doble Vector', 'Sostener la granada', 'Cambiar a modo Akimbo'],
+        status: 'PATCHED'
+      }
+    ];
+
+    let bugPosts = [];
+    let unbanRequests = [
+      { id: 'req-1', uid: '2849104821', jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...', region: '🇮🇩 ID (Indonesia)', reason: 'Aktivitas Mencurigakan', status: 'PENDING' },
+      { id: 'req-2', uid: '9104820193', jwt: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...', region: '🇧🇷 BR (Brazil)', reason: 'Bug Eksploitasi', status: 'PENDING' }
+    ];
+
+    let intruderLogs = [
+      { id: 'log-1', time: '19:00:12', input: '1234', status: 'Terciduk (Password Default Bocil)', action: 'Dilaporkan ke Laporan Admin' }
+    ];
+
+    let currentRegionFilter = 'ALL';
+    let currentStatusFilter = 'ALL';
+    let currentSearchQuery = '';
+    let activeTestBugId = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('BUG_FF_POSTS_FIXED_V3');
+      if (saved) {
+        try { bugPosts = JSON.parse(saved); } catch (e) { bugPosts = [...INDIVIDUAL_BUGS]; }
+      } else {
+        bugPosts = [...INDIVIDUAL_BUGS];
+      }
+
+      const savedReqs = localStorage.getItem('BUG_FF_REQS_V3');
+      if (savedReqs) {
+        try { unbanRequests = JSON.parse(savedReqs); } catch(e){}
+      }
+
+      const savedLogs = localStorage.getItem('BUG_FF_LOGS_V3');
+      if (savedLogs) {
+        try { intruderLogs = JSON.parse(savedLogs); } catch(e){}
+      }
+
+      renderFeed();
+      renderUnbanTable();
+      renderIntruderLogs();
+    });
+
+    function savePosts() { localStorage.setItem('BUG_FF_POSTS_FIXED_V3', JSON.stringify(bugPosts)); }
+    function saveReqs() { localStorage.setItem('BUG_FF_REQS_V3', JSON.stringify(unbanRequests)); }
+    function saveLogs() { localStorage.setItem('BUG_FF_LOGS_V3', JSON.stringify(intruderLogs)); }
+
+    function switchTab(tabName) {
+      document.getElementById('section-bugs').classList.add('hidden');
+      document.getElementById('section-unban').classList.add('hidden');
+      document.getElementById('section-admin').classList.add('hidden');
+
+      ['bugs', 'unban', 'admin'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const mBtn = document.getElementById(`m-tab-btn-${t}`);
+        if(btn) btn.className = 'px-4 py-2 rounded-xl bg-cardBlue border border-blue-900 text-gray-300 hover:text-white hover:border-neonBlue transition-all cursor-pointer';
+        if(mBtn) mBtn.className = 'text-gray-400 pb-1';
+      });
+
+      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      const activeMBtn = document.getElementById(`m-tab-btn-${tabName}`);
+      
+      if(activeBtn) activeBtn.className = 'px-4 py-2 rounded-xl bg-neonBlue/20 border border-neonBlue text-neonBlue font-bold transition-all cursor-pointer shadow-glow';
+      if(activeMBtn) activeMBtn.className = 'text-neonBlue font-bold pb-1 border-b-2 border-neonBlue';
+    }
+
+    function renderFeed() {
+      const feedContainer = document.getElementById('bugFeed');
+      const emptyState = document.getElementById('emptyState');
+
+      let filtered = bugPosts.filter(bug => {
+        const matchRegion = (currentRegionFilter === 'ALL') || (bug.region === currentRegionFilter);
+        const matchStatus = (currentStatusFilter === 'ALL') || (bug.status === currentStatusFilter);
+        const matchSearch = bug.title.toLowerCase().includes(currentSearchQuery.toLowerCase()) || 
+                            bug.description.toLowerCase().includes(currentSearchQuery.toLowerCase()) ||
+                            bug.author.toLowerCase().includes(currentSearchQuery.toLowerCase());
+        return matchRegion && matchStatus && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        feedContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      feedContainer.innerHTML = filtered.map(bug => {
+        const isWorking = bug.status === 'WORKING';
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between border border-blue-900/60 transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <div class="relative w-full aspect-video bg-black rounded-t-xl overflow-hidden">
+                <iframe class="w-full h-full" src="${bug.videoUrl}" title="${bug.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-950 border border-blue-800 text-cyan-300 font-orbitron font-bold text-xs flex items-center gap-1.5">
+                    <span>${bug.flag}</span> ${bug.regionName}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-orbitron font-extrabold flex items-center gap-1.5 ${
+                    isWorking ? 'bg-emerald-950/80 border border-emerald-500/50 text-emerald-400' : 'bg-rose-950/80 border border-rose-500/50 text-rose-400'
+                  }">
+                    ${isWorking ? '<i class="fa-solid fa-fire"></i> WORK' : '<i class="fa-solid fa-ban"></i> PATCHED'}
+                  </span>
+                </div>
+
+                <h3 class="font-orbitron font-bold text-lg text-white mb-1 line-clamp-2 leading-snug hover:text-neonBlue transition-colors">
+                  ${bug.title}
+                </h3>
+                <div class="text-xs font-medium text-cyan-400/80 mb-3 flex items-center gap-2">
+                  <span><i class="fa-solid fa-layer-group"></i> ${bug.category}</span>
+                  <span>•</span>
+                  <span>Oleh <b class="text-white">${bug.author}</b></span>
+                </div>
+
+                <p class="text-xs text-gray-300 line-clamp-2 leading-relaxed mb-4">
+                  ${bug.description}
+                </p>
+
+                <div class="bg-deepBlue/80 rounded-xl p-3 border border-blue-900/50 mb-4">
+                  <div class="text-[11px] font-orbitron font-bold text-neonBlue mb-1 uppercase">Langkah Singkat:</div>
+                  <ol class="text-xs text-gray-300 list-decimal list-inside space-y-1">
+                    ${bug.steps.slice(0, 2).map(s => `<li class="truncate">${s}</li>`).join('')}
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 pt-0 flex items-center gap-2">
+              <button onclick="openTestModal('${bug.id}')" class="flex-1 py-2.5 rounded-xl bg-neonBlue/20 border border-neonBlue/60 text-neonBlue hover:bg-neonBlue hover:text-black font-orbitron font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-glow">
+                <i class="fa-solid fa-vial"></i> COBA BUG IN-GAME
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterByRegion(region) {
+      currentRegionFilter = region;
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        btn.classList.remove('bg-neonBlue', 'text-black', 'border-neonBlue', 'shadow-glow');
+        btn.classList.add('bg-cardBlue/80', 'text-gray-300', 'border-blue-900');
+      });
+      const activeBtn = document.getElementById(`btn-${region}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-cardBlue/80', 'text-gray-300', 'border-blue-900');
+        activeBtn.classList.add('bg-neonBlue', 'text-black', 'border-neonBlue', 'shadow-glow');
+      }
+      renderFeed();
+    }
+
+    function handleSearch() {
+      currentSearchQuery = document.getElementById('searchInput').value;
+      renderFeed();
+    }
+
+    function applyFilters() {
+      currentStatusFilter = document.getElementById('statusFilter').value;
+      renderFeed();
+    }
+
+    function resetFilters() {
+      currentRegionFilter = 'ALL';
+      currentStatusFilter = 'ALL';
+      currentSearchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('statusFilter').value = 'ALL';
+      filterByRegion('ALL');
+    }
+
+    function submitUnbanRequestToAdmin() {
+      const uid = document.getElementById('unban-uid').value;
+      const jwt = document.getElementById('unban-jwt-input').value;
+      const reason = document.getElementById('unban-reason').value;
+      const region = document.getElementById('unban-region').value;
+
+      if (!uid) {
+        showToast('Masukkan Player UID terlebih dahulu!', 'info');
+        return;
+      }
+
+      const req = {
+        id: 'req-' + Date.now(),
+        uid,
+        jwt: jwt || 'TOKEN_NOT_PROVIDED',
+        reason,
+        region,
+        status: 'PENDING'
+      };
+
+      unbanRequests.unshift(req);
+      saveReqs();
+
+      const consoleBox = document.getElementById('terminal-console');
+      consoleBox.innerHTML = `
+        <div class="text-cyan-400">[INIT] Mengirim permohonan UID ${uid} ke Web Admin...</div>
+        <div class="text-yellow-400">[STATUS] PENDING APPROVAL ADMIN</div>
+        <div class="text-green-400">[SUCCESS] Permohonan unban masuk ke antrean admin!</div>
+      `;
+
+      document.getElementById('unban-code-output').value = `RECOVERY_REQUEST_TOKEN_UID_${uid}_JWT_${jwt.slice(0,10)}..._STATUS_PENDING`;
+      renderUnbanTable();
+      showToast('Permohonan unban dikirim ke Web Admin Panel!', 'success');
+    }
+
+    function copyUnbanConfig() {
+      const codeArea = document.getElementById('unban-code-output');
+      codeArea.select();
+      document.execCommand('copy');
+      showToast('Token request unban berhasil disalin!', 'success');
+    }
+
+    function renderUnbanTable() {
+      const tbody = document.getElementById('unbanApprovalTable');
+      const pendingCount = unbanRequests.filter(r => r.status === 'PENDING').length;
+      document.getElementById('pendingCountText').innerText = `${pendingCount} Menunggu`;
+
+      if (unbanRequests.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-500">Belum ada permohonan unban.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = unbanRequests.map(r => `
+        <tr>
+          <td class="p-3 font-bold text-white">${r.uid}</td>
+          <td class="p-3 font-mono text-cyan-400 truncate max-w-[120px]" title="${r.jwt}">${r.jwt}</td>
+          <td class="p-3">${r.region}</td>
+          <td class="p-3 text-yellow-400">${r.reason}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
+              r.status === 'APPROVED' ? 'bg-green-500/20 text-green-400 border border-green-500/40' :
+              r.status === 'REJECTED' ? 'bg-red-500/20 text-red-400 border border-red-500/40' :
+              'bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 animate-pulse'
+            }">${r.status}</span>
+          </td>
+          <td class="p-3 text-center">
+            ${r.status === 'PENDING' ? `
+              <div class="flex justify-center gap-2">
+                <button onclick="approveUnban('${r.id}')" class="px-2.5 py-1 rounded bg-green-500/20 text-green-300 border border-green-500/40 hover:bg-green-500/40 cursor-pointer text-[11px] font-bold">
+                  ✔ SETUJUI & EKSEKUSI
+                </button>
+                <button onclick="rejectUnban('${r.id}')" class="px-2.5 py-1 rounded bg-red-500/20 text-red-300 border border-red-500/40 hover:bg-red-500/40 cursor-pointer text-[11px] font-bold">
+                  ✖ TOLAK
+                </button>
+              </div>
+            ` : `<span class="text-gray-500 text-[11px]">Selesai Diproses</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderIntruderLogs() {
+      const tbody = document.getElementById('intruderLogTable');
+      if (intruderLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-500">Belum ada laporan percobaan login ilegal / default password.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = intruderLogs.map(log => `
+        <tr>
+          <td class="p-3 text-gray-400">${log.time}</td>
+          <td class="p-3 text-yellow-400 font-bold">${log.input}</td>
+          <td class="p-3 text-rose-400">${log.status}</td>
+          <td class="p-3 text-cyan-300">${log.action}</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearIntruderLogs() {
+      intruderLogs = [];
+      saveLogs();
+      renderIntruderLogs();
+      showToast('Log laporan intruder dibersihkan.', 'info');
+    }
+
+    function approveUnban(reqId) {
+      const req = unbanRequests.find(r => r.id === reqId);
+      if (req) {
+        req.status = 'APPROVED';
+        saveReqs();
+        renderUnbanTable();
+        showToast(`Permohonan unban UID ${req.uid} DISETUJUI & Dieksekusi via Python Script!`, 'success');
+      }
+    }
+
+    function rejectUnban(reqId) {
+      const req = unbanRequests.find(r => r.id === reqId);
+      if (req) {
+        req.status = 'REJECTED';
+        saveReqs();
+        renderUnbanTable();
+        showToast(`Permohonan unban UID ${req.uid} DITOLAK.`, 'info');
+      }
+    }
+
+    function runPythonUnbanEngine() {
+      showToast('Menjalankan Python Unban Engine ke Garena Server...', 'success');
+      setTimeout(() => {
+        unbanRequests.forEach(r => { if(r.status === 'PENDING') r.status = 'APPROVED'; });
+        saveReqs();
+        renderUnbanTable();
+        showToast('Semua antrean berhasil dieksekusi otomatis!', 'success');
+      }, 1500);
+    }
+
+    // VERIFIKASI PASSWORD ADMIN (Master: siapalu1324 | Default Bocil: 1234 tercatat di laporan)
+    function verifyAdminPin() {
+      const inputVal = document.getElementById('admin-pin-input').value;
+      const nowTime = new Date().toLocaleTimeString();
+
+      if (inputVal === 'siapalu1324') {
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard-content').classList.remove('hidden');
+        showToast('Akses Master Admin Diterima!', 'success');
+      } else if (inputVal === '1234') {
+        // TERCIDUK! Bocil mencoba password default
+        intruderLogs.unshift({
+          id: 'log-' + Date.now(),
+          time: nowTime,
+          input: '1234 (Password Default Bocil)',
+          status: 'Terdeteksi Mencoba Password Default',
+          action: 'Dicatat di Laporan Admin'
+        });
+        saveLogs();
+        renderIntruderLogs();
+        showToast('❌ Akses Ditolak! Percobaan password default tercatat di Laporan Admin 🤣🤣', 'info');
+        document.getElementById('admin-pin-input').value = '';
+      } else {
+        intruderLogs.unshift({
+          id: 'log-' + Date.now(),
+          time: nowTime,
+          input: inputVal || '(Kosong)',
+          status: 'Password Salah / Percobaan Bypass',
+          action: 'Dicatat di Laporan Admin'
+        });
+        saveLogs();
+        renderIntruderLogs();
+        showToast('❌ Password Salah! Aktivitas dicatat.', 'info');
+        document.getElementById('admin-pin-input').value = '';
+      }
+    }
+
+    function logoutAdmin() {
+      document.getElementById('admin-dashboard-content').classList.add('hidden');
+      document.getElementById('admin-lock-screen').classList.remove('hidden');
+      document.getElementById('admin-pin-input').value = '';
+    }
+
+    function addNewBugAdmin() {
+      const title = document.getElementById('add-bug-title').value;
+      let url = document.getElementById('add-bug-url').value;
+      const region = document.getElementById('add-bug-region').value;
+      const author = document.getElementById('add-bug-author').value || 'Mr Tauseef';
+      const desc = document.getElementById('add-bug-desc').value;
+
+      if (!title || !url) {
+        showToast('Isi judul dan URL video embed!', 'info');
+        return;
+      }
+
+      if (url.includes('watch?v=')) {
+        url = url.replace('watch?v=', 'embed/');
+      }
+
+      let regionName = 'ID (Indonesia)';
+      let flag = '🇮🇩';
+      if (region === 'BR') { regionName = 'BR (Brazil)'; flag = '🇧🇷'; }
+      else if (region === 'ES') { regionName = 'ES (Spain / LATAM)'; flag = '🇪🇸'; }
+
+      const newBug = {
+        id: 'admin-bug-' + Date.now(),
+        title, author, region, regionName, flag,
+        category: 'Battle Royale (Rank)',
+        videoUrl: url,
+        description: desc || 'Bug baru ditambahkan via Master Admin Panel.',
+        steps: ['Buka game Free Fire', 'Ikuti instruksi video di atas'],
+        status: 'WORKING'
+      };
+
+      bugPosts.unshift(newBug);
+      savePosts();
+      renderFeed();
+      switchTab('bugs');
+      showToast('Bug baru berhasil dipublikasikan!', 'success');
+      document.getElementById('add-bug-title').value = '';
+      document.getElementById('add-bug-url').value = '';
+      document.getElementById('add-bug-desc').value = '';
+    }
+
+    function openUploadModal() { document.getElementById('uploadModal').classList.remove('hidden'); }
+    function closeUploadModal() { document.getElementById('uploadModal').classList.add('hidden'); document.getElementById('uploadForm').reset(); }
+
+    function handleUploadSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('inputTitle').value;
+      const region = document.getElementById('inputRegion').value;
+      const author = document.getElementById('inputAuthor').value || 'Member';
+      let videoUrl = document.getElementById('inputVideoUrl').value;
+      const description = document.getElementById('inputDescription').value;
+
+      let regionName = 'ID (Indonesia)';
+      let flag = '🇮🇩';
+      if (region === 'BR') { regionName = 'BR (Brazil)'; flag = '🇧🇷'; }
+      else if (region === 'ES') { regionName = 'ES (Spain / LATAM)'; flag = '🇪🇸'; }
+
+      if (videoUrl.includes('watch?v=')) {
+        videoUrl = videoUrl.replace('watch?v=', 'embed/');
+      }
+
+      const newBug = {
+        id: 'bug-' + Date.now(),
+        title, author, region, regionName, flag,
+        category: 'Battle Royale (Rank)',
+        videoUrl: videoUrl || 'https://www.youtube-nocookie.com/embed/4bRCVHQTVU4',
+        description,
+        steps: ['Ikuti instruksi video.'],
+        status: 'WORKING'
+      };
+
+      bugPosts.unshift(newBug);
+      savePosts();
+      renderFeed();
+      closeUploadModal();
+      showToast('Bug berhasil di-publish ke beranda!', 'success');
+    }
+
+    function openTestModal(bugId) {
+      activeTestBugId = bugId;
+      const bug = bugPosts.find(b => b.id === bugId);
+      if (!bug) return;
+
+      document.getElementById('testModalTitle').innerText = bug.title;
+      const listContainer = document.getElementById('testStepsList');
+      listContainer.innerHTML = bug.steps.map((step, idx) => `
+        <label class="flex items-start gap-2.5 text-xs text-gray-200 cursor-pointer p-2 rounded-lg bg-deepBlue/60 hover:bg-deepBlue transition-colors">
+          <input type="checkbox" onchange="updateTestProgress()" class="test-checkbox mt-0.5 w-4 h-4 rounded border-blue-700 bg-cardBlue text-neonBlue focus:ring-neonBlue cursor-pointer">
+          <span class="leading-relaxed"><b>Step ${idx+1}:</b> ${step}</span>
+        </label>
+      `).join('');
+
+      updateTestProgress();
+      document.getElementById('testModal').classList.remove('hidden');
+    }
+
+    function closeTestModal() { document.getElementById('testModal').classList.add('hidden'); activeTestBugId = null; }
+
+    function updateTestProgress() {
+      const checkboxes = document.querySelectorAll('.test-checkbox');
+      if (checkboxes.length === 0) return;
+      const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const percent = Math.round((checkedCount / checkboxes.length) * 100);
+      document.getElementById('testProgressPercent').innerText = percent + '%';
+      document.getElementById('testProgressBar').style.width = percent + '%';
+    }
+
+    function submitTestVote(isWork) {
+      const bug = bugPosts.find(b => b.id === activeTestBugId);
+      if (bug) {
+        if (isWork) { 
+          bug.status = 'WORKING';
+          showToast('Vote WORK berhasil! Badge diperbarui menjadi WORK 🔥', 'success'); 
+        } else { 
+          bug.status = 'PATCHED';
+          showToast('Vote GAGAL terekam! Badge diperbarui menjadi PATCHED ❌', 'info'); 
+        }
+        savePosts();
+        renderFeed();
+      }
+      closeTestModal();
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+      msg.innerText = message;
+      icon.innerHTML = type === 'success' ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : '<i class="fa-solid fa-circle-info text-cyan-400"></i>';
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3500);
+    }
+  </script>
+</body>
+</html>
